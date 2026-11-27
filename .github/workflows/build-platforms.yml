@@ -96,106 +96,35 @@ jobs:
           archive: false
           if-no-files-found: error
 
-  platform:
+  spigot:
     needs: [version, core]
     runs-on: ubuntu-latest
     env:
       ORG_GRADLE_PROJECT_version: ${{ needs.version.outputs.version }}
       ORG_GRADLE_PROJECT_fullVersion: ${{ needs.version.outputs.fullVersion }}
-    strategy:
-      fail-fast: false
-      matrix:
-        # Keep in sync with the platform modules in settings.gradle
-        include:
-          - module: spigot
-            task: ':spigot:build'
-            java: '25'
-          - module: fabric-1.14.4
-            task: ':fabric-1.14.4:build'
-            java: '21'
-          - module: fabric-1.15.2
-            task: ':fabric-1.15.2:build'
-            java: '21'
-          - module: fabric-1.16.4
-            task: ':fabric-1.16.4:build'
-            java: '21'
-          - module: fabric-1.17.1
-            task: ':fabric-1.17.1:build'
-            java: '21'
-          - module: fabric-1.18.2
-            task: ':fabric-1.18.2:build'
-            java: '21'
-          - module: fabric-1.19.4
-            task: ':fabric-1.19.4:build'
-            java: '21'
-          - module: fabric-1.20.6
-            task: ':fabric-1.20.6:build'
-            java: '21'
-          - module: fabric-1.21.6
-            task: ':fabric-1.21.6:build'
-            java: '21'
-          - module: fabric-1.21.9-10
-            task: ':fabric-1.21.9-10:build'
-            java: '21'
-          - module: fabric-1.21.11
-            task: ':fabric-1.21.11:build'
-            java: '21'
-          - module: fabric-26.1
-            task: ':fabric-26.1:build'
-            java: '25'
-          - module: forge-1.17.1
-            task: ':forge-1.17.1:build'
-            java: |
-              8
-              21
-          - module: forge-1.18.2
-            task: ':forge-1.18.2:build'
-            java: |
-              8
-              21
-          - module: forge-1.19.3
-            task: ':forge-1.19.3:build'
-            java: |
-              8
-              21
-          - module: forge-1.20.6
-            task: ':forge-1.20.6:build'
-            java: '21'
-          - module: forge-1.21.6
-            task: ':forge-1.21.6:build'
-            java: '21'
-          - module: forge-1.21.10
-            task: ':forge-1.21.10:build'
-            java: '21'
-          - module: forge-1.21.11
-            task: ':forge-1.21.11:build'
-            java: '21'
-          - module: forge-26.1
-            task: ':forge-26.1:build'
-            java: '25'
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK ${{ matrix.java }}
+      - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          java-version: '25'
           cache: gradle
 
-      - name: Build ${{ matrix.module }}
+      - name: Build spigot
         shell: bash
-        run: ./gradlew ${{ matrix.task }} --console=plain --info --stacktrace 2>&1 | tee build-${{ matrix.module }}.log
+        run: ./gradlew :spigot:build --console=plain --info --stacktrace 2>&1 | tee build-spigot.log
 
       - name: Print build errors
         if: failure()
         shell: bash
         run: |
           echo "::group::Error lines"
-          grep -n -i -E 'error|exception|caused by|failed|FAILURE|class file version' build-${{ matrix.module }}.log | tail -n 100 || true
+          grep -n -i -E 'error|exception|caused by|failed|FAILURE|class file version' build-spigot.log | tail -n 100 || true
           echo "::endgroup::"
           echo "::group::Last 200 log lines"
-          tail -n 200 build-${{ matrix.module }}.log
+          tail -n 200 build-spigot.log
           echo "::endgroup::"
           for f in hs_err_pid*.log; do [ -f "$f" ] && { echo "::group::$f"; head -n 60 "$f"; echo "::endgroup::"; }; done || true
 
@@ -203,12 +132,12 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: build-failure-${{ matrix.module }}
+          name: build-failure-spigot
           path: |
-            build-${{ matrix.module }}.log
+            build-spigot.log
             build/reports/
-            ${{ matrix.module }}/build/reports/
-            ${{ matrix.module }}/build/tmp/
+            spigot/build/reports/
+            spigot/build/tmp/
             hs_err_pid*.log
           if-no-files-found: warn
 

@@ -9,10 +9,8 @@
 * [Where to go for questions and discussions](#where-to-go-for-questions-and-discussions)
 * [Where to go to make donations](#where-to-go-to-make-donations)
 # How to build
-Dynmap 3.x+ uses Gradle 9 for building support for all platforms, with all resulting artifacts produced in the /target directory. The developer's
-default JDK must be a JDK 21 version - older versions will still be compiled
-to run on the default JDK for those platforms (JDK 8 for 1.16 and earlier, JDK 16 for 1.17.x, JDK 17 for 1.18 to 1.20.4, JDK 21 for 1.20.5+), and
-common libraries are built using JDK 8. Gradle does not download a JDK for you, so install the ones you need where Gradle can find them.
+Dynmap 3.x+ uses Gradle 9 for building support for all platforms, with all resulting artifacts produced in the /target directory. This fork only builds Spigot/PaperMC.
+The build needs JDK 25 (for the Paper 26.x helper); common libraries are still compiled to run on JDK 8.
 
 To build and get all jars in `target/`, run:
 
@@ -27,7 +25,7 @@ Those familiar with gradle can save time by specifying a build (or commenting in
 NOTE: PR code submissions MUST be built and TESTED for ALL platforms, or be rejected and negatively influence future approvals. 
 For more check [contributing rules](#contributing-to-dynmaps-code).
 
-    ./gradlew :fabric-1.18:build
+    ./gradlew :spigot:build
 
     
 # What platforms are supported?
@@ -37,8 +35,6 @@ The following target platforms are supported, and you can find them at the links
 | ------------ | ------- | ---------- | ------ |
 | Spigot/PaperMC | ≤1.21.4  | `Dynmap-<version>-spigot.jar` | [SpigotMC](https://www.spigotmc.org/resources/dynmap%C2%AE.274/) |
 | Spigot/PaperMC | ≤1.21.4 | `Dynmap-<version>-spigot.jar` | [Modrinth](https://modrinth.com/plugin/dynmap/versions?l=paper&l=spigot) |
-| Forge | 1.12.2 - 1.20.6 | `Dynmap-<version>-forge-<MC_VERSION>.jar` | [Curseforge](https://www.curseforge.com/minecraft/mc-mods/dynmapforge) |
-| Fabric | 1.14.4 - 1.21.4 | `Dynmap-<version>-fabric-<MC_VERSION>.jar` | [Curseforge](https://www.curseforge.com/minecraft/mc-mods/dynmapforge) |
     
 # Data Storage
 Dynmap supports the following storage backends:
@@ -48,7 +44,7 @@ Dynmap supports the following storage backends:
 - PostgreSQL (JDBC driver for this is bundled with the Dynmap JAR)
 - MariaDB - is compatible with MySQL, set `storage-type` to `mysql` for it to be recognised or inject the MariaDB driver classes.
 - AWS S3 (allows S3 bucket to be used for storage AND as web site host)
-- †Note: drivers for SQL are usually included for Spigot and its derivatives but not included with other platforms or Dynmap. For Forge and Fabric servers we recommend Kosma's [SQLite mod](https://www.curseforge.com/minecraft/mc-mods/sqlite-jdbc) or [MySQL mod](https://www.curseforge.com/minecraft/mc-mods/mysql-jdbc) to add the needed drivers. Additionally, injecting driver classes into jar file will be recognized and supported.
+- †Note: drivers for SQL are usually included for Spigot and its derivatives but not included with other platforms or Dynmap. Additionally, injecting driver classes into jar file will be recognized and supported.
 
 # Contributing to Dynmap's Code
 The Dynmap team welcomes Pull Requests with fixes, new features, and new platform support.  That said, the following rules apply:

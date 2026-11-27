@@ -35,9 +35,7 @@ allprojects  {
 }
 
 subprojects {
-  if (!it.name.startsWith('fabric-') && !it.name.startsWith('forge-')) {
-    apply plugin: "com.gradleup.shadow"
-  }
+  apply plugin: "com.gradleup.shadow"
   apply plugin: 'java'
   apply plugin: 'maven-publish'
 
